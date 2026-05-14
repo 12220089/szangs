@@ -565,12 +565,25 @@ function Experience() {
                 >
                   <div className="flex items-start gap-4">
                     <Award className="size-6 text-primary shrink-0 mt-0.5" />
-                    <div>
-                      <div className="flex items-center gap-3 mb-1">
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-3 mb-1 flex-wrap">
                         <h4 className="font-bold">{a.title}</h4>
                         <span className="text-xs text-muted-foreground">{a.year}</span>
                       </div>
                       <p className="text-sm text-muted-foreground leading-relaxed">{a.body}</p>
+                      {a.images && a.images.length > 0 && (
+                        <div className={`mt-4 grid gap-2 ${a.images.length === 1 ? "grid-cols-1" : a.images.length === 2 ? "grid-cols-2" : "grid-cols-3"}`}>
+                          {a.images.map((src, idx) => (
+                            <motion.div
+                              key={idx}
+                              whileHover={{ scale: 1.03 }}
+                              className="aspect-[4/3] overflow-hidden rounded-lg border border-border bg-surface"
+                            >
+                              <img src={src} alt={`${a.title} ${idx + 1}`} className="size-full object-cover" />
+                            </motion.div>
+                          ))}
+                        </div>
+                      )}
                     </div>
                   </div>
                 </motion.div>
