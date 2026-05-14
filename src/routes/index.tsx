@@ -6,7 +6,10 @@ import {
   ArrowRight, Award, Sparkles, Cpu, Eye, MessageSquare,
   CheckCircle2, ExternalLink, MapPin
 } from "lucide-react";
-import heroPortrait from "@/assets/hero-portrait.jpg";
+import heroPortrait from "@/assets/profile.jpg";
+import projCurriculum from "@/assets/proj-curriculum.png";
+import projNoDue from "@/assets/proj-nodue.png";
+import projHandSign from "@/assets/proj-handsign.png";
 
 export const Route = createFileRoute("/")({
   component: PortfolioPage,
@@ -31,25 +34,40 @@ const projects = [
     period: "Feb — Jun 2025",
     description: "AI-powered waste classification using YOLO. Real-time detection across 7 recycling categories with ~90% accuracy.",
     stack: ["YOLO", "Python", "React", "OpenCV"],
+    link: "https://smartsort-1.onrender.com/",
+    image: null as string | null,
   },
   {
     title: "Curriculum Gap Analyzer",
     tag: "NLP",
     period: "Aug — Nov 2025",
-    description: "Detects learning gaps comparing student work with curriculum. Sentence-BERT + TF-IDF + RAKE, 96% accuracy.",
+    description: "Upload curriculum notes and student notes — the analyzer detects missing concepts and gives targeted feedback to improve learning outcomes. Built with Sentence-BERT + TF-IDF + RAKE at 96% accuracy.",
     stack: ["Sentence-BERT", "TF-IDF", "Python", "React"],
+    link: "https://profound-trifle-3abe66.netlify.app/",
+    image: projCurriculum,
   },
   {
-    title: "Zhidhay",
-    tag: "Full-Stack · Award Winner",
-    period: "Mar 2025",
-    description: "Rental property platform — Top 3 at National Startup Weekend 2025. Streamlines rent, maintenance and move-ins.",
-    stack: ["Node.js", "MongoDB", "React"],
+    title: "No-Due System",
+    tag: "Full-Stack · UX",
+    period: "2025",
+    description: "Tracking student dues across departments was inefficient with manual paperwork, causing delays and confusion. Research with students and admin staff revealed a need for a real-time, mobile-friendly platform that shows due statuses and deadlines clearly. The system streamlines clearance and brings transparency for both students and staff.",
+    stack: ["React", "Node.js", "MySQL", "UX Research"],
+    link: null,
+    image: projNoDue,
+  },
+  {
+    title: "Hand Sign Language Recognition",
+    tag: "AI / Computer Vision",
+    period: "2026",
+    description: "A real-time web app that interprets the Seljay Sumchu (Bhutanese alphabet) sign language using Computer Vision and Deep Learning. A YOLO-based model identifies hand orientations for all 30 Dzongkha letters, translating gestures into digital text/audio. Built to bridge communication gaps for the deaf and hard-of-hearing community — aligned with UX for Social Good.",
+    stack: ["YOLO", "Python", "React", "Deep Learning"],
+    link: "https://bhsl-recognition-8shg.onrender.com/",
+    image: projHandSign,
   },
 ];
 
 const achievements = [
-  { year: "2025", title: "National Startup Weekend — Top 3", body: "Co-built Zhidhay, a rental property management platform for medium-scale owners." },
+  { year: "2025", title: "National Startup Weekend — Top 3 (Zhidhay)", body: "Co-built Zhidhay, a rental property management platform for medium-scale owners — streamlining rent collection, maintenance and move-ins. Recognized in the Top 3 nationally." },
   { year: "2024", title: "Finalist — DevForge Dragon's Lair", body: "Pitched Telemenjong, a telemedicine concept for remote consultations." },
 ];
 
@@ -108,7 +126,6 @@ function PortfolioPage() {
     <div className="min-h-screen overflow-x-hidden">
       <Nav />
       <Hero />
-      <Marquee />
       <About />
       <Skills />
       <Projects />
@@ -458,34 +475,47 @@ function Projects() {
           </div>
         </Reveal>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {projects.map((p, i) => (
-            <Reveal key={p.title} delay={i}>
+          {projects.map((p, i) => {
+            const CardInner = (
               <motion.article
                 whileHover={{ y: -8 }}
                 transition={{ type: "spring", stiffness: 300 }}
-                className="group card-elevated rounded-2xl p-6 border border-border hover:border-primary/50 transition-colors hover:shadow-[var(--shadow-glow)] h-full relative overflow-hidden"
+                className="group card-elevated rounded-2xl border border-border hover:border-primary/50 transition-colors hover:shadow-[var(--shadow-glow)] h-full relative overflow-hidden flex flex-col"
               >
-                <motion.div
-                  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"
-                  style={{ background: "radial-gradient(circle at var(--mx) var(--my), oklch(0.62 0.24 18 / 0.15), transparent 40%)" }}
-                />
-                <div className="flex items-center justify-between mb-4 relative">
-                  <span className="text-xs eyebrow">{p.tag}</span>
-                  <motion.div whileHover={{ rotate: 45 }}>
-                    <ExternalLink className="size-4 text-muted-foreground group-hover:text-primary transition-colors" />
-                  </motion.div>
-                </div>
-                <h3 className="font-display text-2xl font-bold mb-2 relative">{p.title}</h3>
-                <p className="text-xs text-muted-foreground mb-4 relative">{p.period}</p>
-                <p className="text-sm text-muted-foreground leading-relaxed mb-5 relative">{p.description}</p>
-                <div className="flex flex-wrap gap-1.5 pt-4 border-t border-border relative">
-                  {p.stack.map((t) => (
-                    <span key={t} className="text-[11px] px-2 py-1 rounded bg-primary/10 text-primary font-medium">{t}</span>
-                  ))}
+                {p.image && (
+                  <div className="aspect-video overflow-hidden bg-surface border-b border-border">
+                    <img src={p.image} alt={p.title} className="size-full object-cover object-top group-hover:scale-105 transition-transform duration-500" />
+                  </div>
+                )}
+                <div className="p-6 flex-1 flex flex-col">
+                  <div className="flex items-center justify-between mb-4 relative">
+                    <span className="text-xs eyebrow">{p.tag}</span>
+                    {p.link && (
+                      <motion.div whileHover={{ rotate: 45 }}>
+                        <ExternalLink className="size-4 text-muted-foreground group-hover:text-primary transition-colors" />
+                      </motion.div>
+                    )}
+                  </div>
+                  <h3 className="font-display text-2xl font-bold mb-2 relative">{p.title}</h3>
+                  <p className="text-xs text-muted-foreground mb-4 relative">{p.period}</p>
+                  <p className="text-sm text-muted-foreground leading-relaxed mb-5 relative flex-1">{p.description}</p>
+                  <div className="flex flex-wrap gap-1.5 pt-4 border-t border-border relative">
+                    {p.stack.map((t) => (
+                      <span key={t} className="text-[11px] px-2 py-1 rounded bg-primary/10 text-primary font-medium">{t}</span>
+                    ))}
+                  </div>
+                  {p.link && (
+                    <a href={p.link} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline relative">
+                      Visit live site <ArrowRight className="size-3" />
+                    </a>
+                  )}
                 </div>
               </motion.article>
-            </Reveal>
-          ))}
+            );
+            return (
+              <Reveal key={p.title} delay={i}>{CardInner}</Reveal>
+            );
+          })}
         </div>
       </div>
     </section>
