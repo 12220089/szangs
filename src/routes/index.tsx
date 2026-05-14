@@ -475,34 +475,47 @@ function Projects() {
           </div>
         </Reveal>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {projects.map((p, i) => (
-            <Reveal key={p.title} delay={i}>
+          {projects.map((p, i) => {
+            const CardInner = (
               <motion.article
                 whileHover={{ y: -8 }}
                 transition={{ type: "spring", stiffness: 300 }}
-                className="group card-elevated rounded-2xl p-6 border border-border hover:border-primary/50 transition-colors hover:shadow-[var(--shadow-glow)] h-full relative overflow-hidden"
+                className="group card-elevated rounded-2xl border border-border hover:border-primary/50 transition-colors hover:shadow-[var(--shadow-glow)] h-full relative overflow-hidden flex flex-col"
               >
-                <motion.div
-                  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"
-                  style={{ background: "radial-gradient(circle at var(--mx) var(--my), oklch(0.62 0.24 18 / 0.15), transparent 40%)" }}
-                />
-                <div className="flex items-center justify-between mb-4 relative">
-                  <span className="text-xs eyebrow">{p.tag}</span>
-                  <motion.div whileHover={{ rotate: 45 }}>
-                    <ExternalLink className="size-4 text-muted-foreground group-hover:text-primary transition-colors" />
-                  </motion.div>
-                </div>
-                <h3 className="font-display text-2xl font-bold mb-2 relative">{p.title}</h3>
-                <p className="text-xs text-muted-foreground mb-4 relative">{p.period}</p>
-                <p className="text-sm text-muted-foreground leading-relaxed mb-5 relative">{p.description}</p>
-                <div className="flex flex-wrap gap-1.5 pt-4 border-t border-border relative">
-                  {p.stack.map((t) => (
-                    <span key={t} className="text-[11px] px-2 py-1 rounded bg-primary/10 text-primary font-medium">{t}</span>
-                  ))}
+                {p.image && (
+                  <div className="aspect-video overflow-hidden bg-surface border-b border-border">
+                    <img src={p.image} alt={p.title} className="size-full object-cover object-top group-hover:scale-105 transition-transform duration-500" />
+                  </div>
+                )}
+                <div className="p-6 flex-1 flex flex-col">
+                  <div className="flex items-center justify-between mb-4 relative">
+                    <span className="text-xs eyebrow">{p.tag}</span>
+                    {p.link && (
+                      <motion.div whileHover={{ rotate: 45 }}>
+                        <ExternalLink className="size-4 text-muted-foreground group-hover:text-primary transition-colors" />
+                      </motion.div>
+                    )}
+                  </div>
+                  <h3 className="font-display text-2xl font-bold mb-2 relative">{p.title}</h3>
+                  <p className="text-xs text-muted-foreground mb-4 relative">{p.period}</p>
+                  <p className="text-sm text-muted-foreground leading-relaxed mb-5 relative flex-1">{p.description}</p>
+                  <div className="flex flex-wrap gap-1.5 pt-4 border-t border-border relative">
+                    {p.stack.map((t) => (
+                      <span key={t} className="text-[11px] px-2 py-1 rounded bg-primary/10 text-primary font-medium">{t}</span>
+                    ))}
+                  </div>
+                  {p.link && (
+                    <a href={p.link} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline relative">
+                      Visit live site <ArrowRight className="size-3" />
+                    </a>
+                  )}
                 </div>
               </motion.article>
-            </Reveal>
-          ))}
+            );
+            return (
+              <Reveal key={p.title} delay={i}>{CardInner}</Reveal>
+            );
+          })}
         </div>
       </div>
     </section>
