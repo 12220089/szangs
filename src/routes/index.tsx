@@ -7,9 +7,16 @@ import {
   CheckCircle2, ExternalLink, MapPin
 } from "lucide-react";
 import heroPortrait from "@/assets/profile.jpg";
+import projSmartSort from "@/assets/proj-smartsort.png";
 import projCurriculum from "@/assets/proj-curriculum.png";
 import projNoDue from "@/assets/proj-nodue.png";
 import projHandSign from "@/assets/proj-handsign.png";
+import zhidhay1 from "@/assets/zhidhay-1.png";
+import zhidhay2 from "@/assets/zhidhay-2.png";
+import womensHack1 from "@/assets/womens-hack-1.png";
+import womensHack2 from "@/assets/womens-hack-2.png";
+import womensHack3 from "@/assets/womens-hack-3.png";
+import devforgeFinalist from "@/assets/devforge-finalist.jpeg";
 
 export const Route = createFileRoute("/")({
   component: PortfolioPage,
@@ -35,7 +42,7 @@ const projects = [
     description: "AI-powered waste classification using YOLO. Real-time detection across 7 recycling categories with ~90% accuracy.",
     stack: ["YOLO", "Python", "React", "OpenCV"],
     link: "https://smartsort-1.onrender.com/",
-    image: null as string | null,
+    image: projSmartSort as string | null,
   },
   {
     title: "Curriculum Gap Analyzer",
@@ -66,9 +73,25 @@ const projects = [
   },
 ];
 
-const achievements = [
-  { year: "2025", title: "National Startup Weekend — Top 3 (Zhidhay)", body: "Co-built Zhidhay, a rental property management platform for medium-scale owners — streamlining rent collection, maintenance and move-ins. Recognized in the Top 3 nationally." },
-  { year: "2024", title: "Finalist — DevForge Dragon's Lair", body: "Pitched Telemenjong, a telemedicine concept for remote consultations." },
+const achievements: { year: string; title: string; body: string; images?: string[] }[] = [
+  {
+    year: "2025",
+    title: "National Startup Weekend — Top 3 (Zhidhay)",
+    body: "Co-built Zhidhay, a rental property management platform for medium-scale owners — streamlining rent collection, maintenance and move-ins. Recognized in the Top 3 nationally and awarded BTN 500,000.",
+    images: [zhidhay1, zhidhay2],
+  },
+  {
+    year: "2026",
+    title: "Women's Hackathon — \"By Women, For Women\"",
+    body: "Participated in the three-day \"By Women, For Women\" hackathon, where our team tackled the critical challenge of after-school childcare for working mothers. We developed SkillHub Bhutan, a platform that matches children with local women mentors for safe, skill-based care. This initiative dual-purposely supports professional mothers while generating income opportunities for unemployed women and youth in our community. An incredible experience collaborating with driven individuals to build solutions that promote both child development and economic empowerment.",
+    images: [womensHack1, womensHack2, womensHack3],
+  },
+  {
+    year: "2024",
+    title: "Finalist — DevForge Dragon's Lair",
+    body: "Pitched Telemenjong, a telemedicine concept for remote consultations.",
+    images: [devforgeFinalist],
+  },
 ];
 
 const certifications = [
@@ -542,12 +565,25 @@ function Experience() {
                 >
                   <div className="flex items-start gap-4">
                     <Award className="size-6 text-primary shrink-0 mt-0.5" />
-                    <div>
-                      <div className="flex items-center gap-3 mb-1">
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-3 mb-1 flex-wrap">
                         <h4 className="font-bold">{a.title}</h4>
                         <span className="text-xs text-muted-foreground">{a.year}</span>
                       </div>
                       <p className="text-sm text-muted-foreground leading-relaxed">{a.body}</p>
+                      {a.images && a.images.length > 0 && (
+                        <div className={`mt-4 grid gap-2 ${a.images.length === 1 ? "grid-cols-1" : a.images.length === 2 ? "grid-cols-2" : "grid-cols-3"}`}>
+                          {a.images.map((src, idx) => (
+                            <motion.div
+                              key={idx}
+                              whileHover={{ scale: 1.03 }}
+                              className="aspect-[4/3] overflow-hidden rounded-lg border border-border bg-surface"
+                            >
+                              <img src={src} alt={`${a.title} ${idx + 1}`} className="size-full object-cover" />
+                            </motion.div>
+                          ))}
+                        </div>
+                      )}
                     </div>
                   </div>
                 </motion.div>
