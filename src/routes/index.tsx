@@ -17,7 +17,7 @@ import womensHack1 from "@/assets/womens-hack-1.png";
 import womensHack2 from "@/assets/womens-hack-2.png";
 import womensHack3 from "@/assets/womens-hack-3.png";
 import devforgeFinalist from "@/assets/devforge-finalist.jpeg";
-
+import logo from "@/assets/logo.png"; // Adjust path based on your alias
 export const Route = createFileRoute("/")({
   component: PortfolioPage,
   head: () => ({
@@ -173,16 +173,24 @@ function Nav() {
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? "backdrop-blur-xl bg-background/80 border-b border-border/50 py-3" : "py-5"}`}
     >
       <div className="mx-auto max-w-7xl px-6 flex items-center justify-between">
-        <a href="#top" className="flex items-center gap-2 font-display text-lg font-bold">
-          <motion.span
-            whileHover={{ rotate: 360, scale: 1.1 }}
-            transition={{ duration: 0.6 }}
-            className="size-8 rounded-lg bg-primary grid place-items-center glow-crimson"
-          >
-            <Brain className="size-4 text-primary-foreground" />
-          </motion.span>
-          Sonam<span className="text-primary">.</span>
-        </a>
+        {/* --- Updated Logo Section --- */}
+<a href="#top" className="flex items-center gap-3 font-display text-lg font-bold group">
+  <motion.span
+    whileHover={{ rotate: 360, scale: 1.1 }}
+    transition={{ duration: 0.6, ease: "easeInOut" }}
+    className="size-10 rounded-xl overflow-hidden bg-white/5 grid place-items-center border border-white/10 glow-magenta transition-all group-hover:border-magenta-glow/50"
+  >
+    <img 
+      src={"../src/assets/logo.png"} 
+      alt="Sonam Logo" 
+      className="size-7 object-contain brightness-110" 
+    />
+  </motion.span>
+  
+  {/* <span className="tracking-tighter">
+    Sonam<span className="text-magenta-glow">.</span>
+  </span> */}
+</a>
         <nav className="hidden md:flex items-center gap-8 text-sm text-muted-foreground">
           {["About", "Skills", "Projects", "Experience", "Contact"].map((item) => (
             <a key={item} href={`#${item.toLowerCase()}`} className="relative hover:text-foreground transition-colors group">
@@ -270,12 +278,41 @@ function Hero() {
               View my work <ArrowRight className="size-4" />
             </motion.a>
             <motion.a
-              whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.97 }}
-              href="#contact"
-              className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-semibold hover:bg-surface transition"
-            >
-              Get in touch
-            </motion.a>
+    whileHover={{ scale: 1.05, y: -2 }}
+    whileTap={{ scale: 0.97 }}
+    href="https://drive.google.com/file/d/1Q_9LYPR2fvDDSQ2VQyIYWkZ8RgrqOrO6/view?usp=sharing" // Replace with your actual video link
+    target="_blank"
+    rel="noopener noreferrer"
+    className="inline-flex items-center gap-2 rounded-full bg-magenta-glow px-6 py-3 text-sm font-semibold text-white shadow-[0_0_20px_rgba(255,0,79,0.3)] hover:shadow-[0_0_30px_rgba(255,0,79,0.5)] transition-all"
+  >
+    <svg 
+      className="size-4" 
+      fill="currentColor" 
+      viewBox="0 0 24 24"
+    >
+      <path d="M8 5v14l11-7z" />
+    </svg>
+    Video Resume
+  </motion.a>
+  {/* Download CV Button */}
+  <motion.a
+    whileHover={{ scale: 1.05, y: -2 }}
+    whileTap={{ scale: 0.97 }}
+    href="../src/assets/cv.pdf" // Ensure this PDF is in your 'public' folder
+    download="Sonam_Zangmo_CV.pdf"
+    className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-6 py-3 text-sm font-semibold hover:bg-white/10 hover:border-white/20 transition-all"
+  >
+    <svg 
+      className="size-4" 
+      fill="none" 
+      stroke="currentColor" 
+      strokeWidth="2" 
+      viewBox="0 0 24 24"
+    >
+      <path d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+    </svg>
+    Download CV
+  </motion.a>
           </motion.div>
           <motion.div
             initial={{ opacity: 0 }} animate={{ opacity: 1 }}
@@ -610,6 +647,28 @@ function Experience() {
                   "Data Analytics & Visualization",
                   "Modern Database Design",
                   "Front End Web Development",
+                ].map((c, i) => (
+                  <motion.div
+                    key={c}
+                    initial={{ opacity: 0, x: -10 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: i * 0.06 }}
+                    className="flex items-center gap-2 text-sm text-muted-foreground"
+                  >
+                    <CheckCircle2 className="size-4 text-primary shrink-0" /> {c}
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+<br />
+            <div className="card-elevated rounded-2xl p-6 border border-border">
+              <p className="text-xs eyebrow mb-2">2021</p>
+              <h3 className="font-display text-2xl font-bold">Pure Science</h3>
+              <p className="text-muted-foreground text-sm mb-5">Ugyen Academy Higher Secondary School</p>
+              <div className="space-y-2">
+                {[
+          
                 ].map((c, i) => (
                   <motion.div
                     key={c}
